@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/messages")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "*")
 public class MessageController {
 
     @Autowired
@@ -21,8 +21,8 @@ public class MessageController {
             @RequestParam String senderKey,
             @RequestParam String recipientKey) {
         
-        // Handle public multi-user chat rooms differently than private message logs
-        if ("GLOBAL_WORKSPACE".equals(recipientKey) || "BOT".equals(recipientKey)) {
+        // Handle public multi-user chat rooms or group channels differently than private message logs
+        if ("GLOBAL_WORKSPACE".equals(recipientKey) || "BOT".equals(recipientKey) || recipientKey.startsWith("GROUP_")) {
             return messageRepository.findAll().stream()
                     .filter(msg -> recipientKey.equals(msg.getRecipientKey()))
                     .collect(Collectors.toList());

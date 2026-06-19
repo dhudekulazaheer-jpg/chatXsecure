@@ -1,14 +1,26 @@
-# Backend
-backend/target/
-backend/.idea/
-backend/*.iml
+# Maven / Java
+**/target/
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+*.class
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
+# Node / React
+**/node_modules/
+**/dist/
+**/dist-desktop/
 
-# OS / IDE
-.DS_Store
-Thumbs.db
+# Android build outputs
+**/build/
+**/.gradle/
+**/local.properties
+**/*.apk
+**/*.aar
+
+# IDEs
+.idea/
 .vscode/
-*.log
+*.iml
+.classpath
+.project
+.settings/

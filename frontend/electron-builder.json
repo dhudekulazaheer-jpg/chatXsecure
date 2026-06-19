@@ -1,0 +1,23 @@
+{
+  "appId": "com.chatxecure.app",
+  "productName": "chatXsecure",
+  "files": [
+    "dist/**/*",
+    "electron-main.js",
+    "package.json",
+    "src/assets/logo.png"
+  ],
+  "extraResources": [
+    {
+      "from": "../backend/target/backend-0.0.1-SNAPSHOT.jar",
+      "to": "backend.jar"
+    }
+  ],
+  "directories": {
+    "output": "dist-desktop"
+  },
+  "win": {
+    "target": "portable",
+    "icon": "src/assets/logo.png"
+  }
+}
